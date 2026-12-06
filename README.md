@@ -1,24 +1,25 @@
-# Wildborn
+# Wildborn — Into the Green
 
-A cross-platform jungle survival game prototype for PC and Android.
+A first-person jungle survival adventure prototype for desktop and mobile browsers. Explore a broad low-poly wilderness, forage for food and materials, find a winding stream, build a small camp, and survive the changing day and night.
 
-## Play
+## Run it
 
-Open `index.html` in a modern browser, or serve the project locally:
+The game loads Three.js as an ES module from jsDelivr, so use an internet connection and serve the files from a local web server (rather than opening `index.html` directly):
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+Open <http://localhost:8080> in a modern browser.
 
 ## Controls
 
-- **WASD / Arrow keys**: Move
-- **Shift**: Sprint
-- **E**: Gather nearby resources
-- **Mobile**: Virtual joystick and action button
+- **WASD / arrow keys** — move
+- **Mouse** — look around (click the game to capture the mouse)
+- **Shift** — sprint
+- **E** — gather nearby berries, herbs, sticks, or drink at the stream
+- **F** — eat berries
+- **C** — build a campfire (5 sticks)
+- **Touchscreen** — left joystick to move, drag the world to look, Use to gather/drink
 
-## Survival loop
-
-Explore the procedurally generated jungle, manage health, hunger, thirst, and stamina, gather wood, stone, herbs, and berries, craft bandages and camps, and survive changing rain conditions.
+The day/night cycle, weather, needs, and distant jungle are part of the playable prototype. This is an original game concept inspired by the jungle-survival genre; it does not use Green Hell's characters, story, or assets.

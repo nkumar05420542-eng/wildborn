@@ -1,49 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Wildborn</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101a12">
+  <title>Wildborn — Into the Green</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="game" aria-label="Wildborn jungle survival game"></canvas>
-
-  <div id="hud">
-    <div class="panel stats">
-      <div><span>Health</span><meter id="health" min="0" max="100" value="100"></meter></div>
-      <div><span>Hunger</span><meter id="hunger" min="0" max="100" value="100"></meter></div>
-      <div><span>Thirst</span><meter id="thirst" min="0" max="100" value="100"></meter></div>
-      <div><span>Stamina</span><meter id="stamina" min="0" max="100" value="100"></meter></div>
+  <main id="game" aria-label="First-person jungle survival game"></main>
+  <section id="hud" aria-label="Survival status">
+    <div class="vitals panel">
+      <div class="vital"><span>Health</span><meter id="health" min="0" max="100" value="100"></meter></div>
+      <div class="vital"><span>Hunger</span><meter id="hunger" min="0" max="100" value="78"></meter></div>
+      <div class="vital"><span>Thirst</span><meter id="thirst" min="0" max="100" value="72"></meter></div>
+      <div class="vital"><span>Stamina</span><meter id="stamina" min="0" max="100" value="100"></meter></div>
     </div>
-    <div class="panel status"><span id="time">06:00</span><span id="weather">Humid</span></div>
-  </div>
-
-  <div id="inventory">
-    <div class="inventory-title">BACKPACK</div>
-    <div id="items"></div>
-  </div>
-
-  <div id="crafting">
-    <div class="inventory-title">CRAFT</div>
-    <button data-craft="bandage">Bandage <small>2 herbs</small></button>
-    <button data-craft="camp">Camp <small>5 wood</small></button>
-  </div>
-
-  <div id="prompt"></div>
+    <div class="world-status panel"><strong id="clock">06:00</strong><span id="weather">HUMID</span></div>
+  </section>
+  <div id="crosshair" aria-hidden="true">+</div>
+  <div id="objective" class="panel"><b>FIELD NOTES</b><span>Find food and water. Stay alive until morning.</span></div>
+  <div id="prompt" class="panel"></div>
+  <aside id="backpack" class="panel"><b>PACK</b><div id="inventory"></div><small>F eat berries · C build camp</small></aside>
   <div id="mobile-controls">
-    <div id="joystick"><div id="stick"></div></div>
-    <button id="action" aria-label="Interact">A</button>
+    <div id="stick-base"><div id="stick"></div></div>
+    <div id="look-hint">DRAG TO LOOK</div>
+    <button id="interact" aria-label="Gather or interact">USE</button>
   </div>
-
-  <div id="start">
-    <div class="start-card">
-      <h1>WILDBORN</h1>
-      <p>A lost jungle. A failing radio. One dawn at a time.</p>
-      <button id="startButton">ENTER THE WILDS</button>
+  <div id="start-screen">
+    <div class="title-card">
+      <div class="eyebrow">A WILDBORN SURVIVAL ADVENTURE</div>
+      <h1>INTO THE<br><em>GREEN</em></h1>
+      <p>Alone beneath an endless canopy, every path leads somewhere unknown.<br>Find water. Make camp. See another sunrise.</p>
+      <button id="start-button">ENTER THE JUNGLE</button>
+      <div class="controls-copy">WASD move <i>·</i> Mouse look <i>·</i> Shift sprint <i>·</i> E gather <i>·</i> F eat berries <i>·</i> C camp</div>
     </div>
   </div>
-
-  <script src="game.js"></script>
+  <div id="message" role="status"></div>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
