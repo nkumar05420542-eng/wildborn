@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #08130c; }
+body { color: #eef1e7; font-family: system-ui, sans-serif; touch-action: none; }
+canvas { display: block; width: 100%; height: 100%; }
+#hud { position: fixed; inset: 18px 18px auto 18px; display: flex; justify-content: space-between; pointer-events: none; }
+.panel { background: rgba(8, 18, 12, .76); border: 1px solid rgba(206, 220, 184, .18); border-radius: 8px; backdrop-filter: blur(5px); }
+.stats { width: 220px; padding: 9px 12px; }
+.stats div { display: grid; grid-template-columns: 58px 1fr; align-items: center; height: 21px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+meter { width: 140px; height: 8px; }
+meter::-webkit-meter-bar { background: #20251f; border: 0; }
+.status { height: fit-content; padding: 10px 12px; display: flex; gap: 12px; font-size: 12px; }
+#inventory { position: fixed; left: 18px; bottom: 18px; width: 220px; background: rgba(8,18,12,.82); border: 1px solid rgba(206,220,184,.18); border-radius: 8px; padding: 10px; }
+.inventory-title { font-size: 10px; letter-spacing: 2px; opacity: .65; margin-bottom: 7px; }
+#items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.slot { height: 42px; border: 1px solid rgba(255,255,255,.12); border-radius: 5px; display: grid; place-items: center; text-align: center; font-size: 16px; }
+.slot small { display:block; font-size:9px; }
+#crafting { position: fixed; right: 18px; bottom: 18px; width: 155px; background: rgba(8,18,12,.82); border: 1px solid rgba(206,220,184,.18); border-radius: 8px; padding: 10px; }
+#crafting button { width: 100%; margin: 3px 0; padding: 8px; color: #eaf0de; background: #263426; border: 1px solid #53634d; border-radius: 4px; }
+#crafting button:disabled { opacity: .35; }
+#prompt { position: fixed; left: 50%; bottom: 26%; transform: translateX(-50%); padding: 8px 12px; background: rgba(0,0,0,.65); border-radius: 5px; font-size: 12px; opacity: 0; transition: opacity .15s; }
+#prompt.visible { opacity: 1; }
+#start { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: radial-gradient(circle, rgba(20,50,31,.25), rgba(2,8,4,.92)); }
+#start.hidden { display: none; }
+.start-card { text-align: center; }
+.start-card h1 { font-family: Georgia, serif; font-size: clamp(42px, 9vw, 82px); letter-spacing: 10px; margin: 0; text-shadow: 0 4px 30px #000; }
+.start-card p { opacity: .75; }
+#startButton { margin-top: 20px; padding: 14px 22px; border: 1px solid #a3ad91; color: #edf2df; background: rgba(24,46,29,.85); letter-spacing: 2px; }
+#mobile-controls { display: none; }
+@media (pointer: coarse), (max-width: 700px) {
+  #mobile-controls { display: block; }
+  #inventory { width: 170px; bottom: 12px; left: 12px; transform: scale(.82); transform-origin: bottom left; }
+  #crafting { display: none; }
+  #hud { inset: 10px 10px auto 10px; }
+  .stats { width: 190px; }
+  meter { width: 120px; }
+  #joystick { position: fixed; left: 28px; bottom: 110px; width: 86px; height: 86px; border-radius: 50%; background: rgba(220,235,205,.12); border: 1px solid rgba(255,255,255,.18); }
+  #stick { position: absolute; width: 38px; height: 38px; left: 24px; top: 24px; border-radius: 50%; background: rgba(220,235,205,.35); }
+  #action { position: fixed; right: 26px; bottom: 120px; width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(220,235,205,.16); color: white; font-weight: bold; }
+}

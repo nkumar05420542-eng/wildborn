@@ -1,0 +1,15 @@
+server/
+node_modules/
+.DS_Store
+*.log
+*.tmp
+.unity/
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+.vscode/
+.idea/

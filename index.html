@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Wildborn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Wildborn jungle survival game"></canvas>
+
+  <div id="hud">
+    <div class="panel stats">
+      <div><span>Health</span><meter id="health" min="0" max="100" value="100"></meter></div>
+      <div><span>Hunger</span><meter id="hunger" min="0" max="100" value="100"></meter></div>
+      <div><span>Thirst</span><meter id="thirst" min="0" max="100" value="100"></meter></div>
+      <div><span>Stamina</span><meter id="stamina" min="0" max="100" value="100"></meter></div>
+    </div>
+    <div class="panel status"><span id="time">06:00</span><span id="weather">Humid</span></div>
+  </div>
+
+  <div id="inventory">
+    <div class="inventory-title">BACKPACK</div>
+    <div id="items"></div>
+  </div>
+
+  <div id="crafting">
+    <div class="inventory-title">CRAFT</div>
+    <button data-craft="bandage">Bandage <small>2 herbs</small></button>
+    <button data-craft="camp">Camp <small>5 wood</small></button>
+  </div>
+
+  <div id="prompt"></div>
+  <div id="mobile-controls">
+    <div id="joystick"><div id="stick"></div></div>
+    <button id="action" aria-label="Interact">A</button>
+  </div>
+
+  <div id="start">
+    <div class="start-card">
+      <h1>WILDBORN</h1>
+      <p>A lost jungle. A failing radio. One dawn at a time.</p>
+      <button id="startButton">ENTER THE WILDS</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
